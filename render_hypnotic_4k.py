@@ -134,7 +134,7 @@ def main():
     overlay=("[base][bars]overlay=x=1690:y=1833:shortest=1,"
              "format=yuv420p,"
              f"drawtext=fontfile={font}:text='|':fontcolor=0x53f1ff:fontsize=61:"
-             f"x=170+3460*min(t/{audio_dur:.4f},1):y=2041,"
+             f"x=170+3460*t/{audio_dur:.4f}:y=2041,"
              f"drawtext=fontfile={font}:text='SUBSCRIBE  -  JAN MUSIC':"
              "fontcolor=white:fontsize=65:x=(w-text_w)/2:y=285:"
              "box=1:boxcolor=black@0.64:boxborderw=29:"
