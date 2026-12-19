@@ -1,0 +1,35 @@
+name: Render JAN MUSIC Ocean Stock Video
+on:
+  push:
+    paths:
+      - '.github/workflows/render-ocean.yml'
+      - 'render_ocean.py'
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install video tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python3 -m pip install --user gdown
+      - name: Render full Ocean Air Groove stock clip with sound bars
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          python3 -u render_ocean.py
+      - name: Upload finished MP4 and credits
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: JAN_MUSIC_Ocean_Stock_Visualizer
+          path: |
+            rendered/JAN_MUSIC_OCEAN_AIR_GROOVE_2_STOCK_VISUALIZER_720p.mp4
+            rendered/PEXELS_CREDITS.txt
+          if-no-files-found: warn
+          retention-days: 7
