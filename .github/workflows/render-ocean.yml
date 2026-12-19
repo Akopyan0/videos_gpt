@@ -22,6 +22,7 @@ jobs:
       - name: Render full Ocean Air Groove stock clip with sound bars
         run: |
           export PATH="$HOME/.local/bin:$PATH"
+          sed -i 's/"gdown","--id",AUDIO_ID/"gdown",AUDIO_ID/' render_ocean.py
           python3 -u render_ocean.py
       - name: Upload finished MP4 and credits
         if: always()
