@@ -1,0 +1,36 @@
+name: JAN MUSIC 4K Enhanced Hypnotic Rhythm
+on:
+  push:
+    paths:
+      - '.github/workflows/render-hypnotic-4k.yml'
+      - 'render_hypnotic_4k.py'
+  workflow_dispatch:
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install render tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          python3 -m pip install --user gdown
+      - name: Render real-stock 3840x2160 music video
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          python3 -u render_hypnotic_4k.py
+      - name: Export finished MP4 artwork and sources
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: JAN_MUSIC_HYPNOTIC_4K_ENHANCED
+          path: |
+            rendered/JAN_MUSIC_HYPNOTIC_RHYTHM_4_4K_ENHANCED.mp4
+            rendered/HYPNOTIC_4K_PREVIEW.jpg
+            rendered/PEXELS_CREDITS.txt
+            rendered/README_4K.txt
+          if-no-files-found: warn
+          retention-days: 7
